@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iframeViewer version="1.0">
+  <element id="iso-frame" title="ISO file or emulator viewer" />
+  <attributes>
+    <referrerPolicy>strict-origin-when-cross-origin</referrerPolicy>
+    <allow>fullscreen; autoplay; clipboard-read; clipboard-write</allow>
+  </attributes>
+  <behavior>
+    <onLoad>Show the viewer as loaded.</onLoad>
+    <onReload>Reload the current URL.</onReload>
+    <onError>Suggest opening the destination in a new tab if iframe embedding is blocked.</onError>
+  </behavior>
+</iframeViewer>

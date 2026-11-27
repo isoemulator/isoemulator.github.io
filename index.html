@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Open an ISO emulator or file URL in a private, in-browser viewer.">
+  <title>ISO File URL Viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="grid.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="iso.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ISO Viewer home">
+      <span class="brand-mark" aria-hidden="true">ISO</span>
+      <span>ISO Viewer</span>
+    </a>
+    <span class="topbar-note">Runs in your browser · No account required</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR WEB-BASED EMULATOR LAUNCHER</p>
+      <h1 id="page-title">ISO File URL Viewer</h1>
+      <p class="intro-copy">Enter an ISO file URL or an emulator page URL to open it in the viewer. Your five most recent URLs stay on this device.</p>
+    </section>
+
+    <section class="workspace" aria-label="ISO URL viewer">
+      <div class="control-panel">
+        <form id="url-form" class="url-form" novalidate>
+          <label for="iso-url">ISO file or emulator URL</label>
+          <div class="input-row">
+            <input id="iso-url" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/emulator" aria-describedby="url-help url-error" required>
+            <button class="button button-primary" type="submit">Load viewer <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="url-help" class="field-hint">Use a complete <code>https://</code> or <code>http://</code> URL. The destination must allow embedding.</p>
+          <p id="url-error" class="field-error" role="alert" hidden></p>
+        </form>
+
+        <div class="recent-section">
+          <div class="section-heading">
+            <div>
+              <h2>Recent emulators</h2>
+              <p>Your last five URLs, saved only in this browser.</p>
+            </div>
+            <button id="clear-history" class="button button-quiet" type="button" hidden>Clear</button>
+          </div>
+          <ul id="recent-list" class="recent-list" aria-label="Recently opened URLs"></ul>
+          <p id="empty-history" class="empty-history">Your recent URLs will show up here.</p>
+        </div>
+      </div>
+
+      <section class="viewer-panel" aria-labelledby="viewer-title">
+        <div class="viewer-toolbar">
+          <div class="viewer-heading">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h2 id="viewer-title">Viewer</h2>
+            <span id="viewer-status" class="viewer-status" role="status" aria-live="polite">Ready</span>
+          </div>
+          <div class="viewer-actions">
+            <button id="reload-viewer" class="icon-button" type="button" aria-label="Reload viewer" title="Reload" disabled>↻</button>
+            <a id="open-new-tab" class="icon-button disabled" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open URL in a new tab" title="Open in new tab" aria-disabled="true">↗</a>
+          </div>
+        </div>
+        <div class="frame-wrap">
+          <div id="viewer-placeholder" class="viewer-placeholder">
+            <div class="placeholder-icon" aria-hidden="true">◫</div>
+            <h3>Your emulator will appear here</h3>
+            <p>Paste a URL above to get started. Some sites prevent being displayed inside an iframe; use “Open in new tab” if that happens.</p>
+          </div>
+          <iframe id="iso-frame" title="ISO file or emulator viewer" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write" hidden></iframe>
+        </div>
+        <div class="viewer-footer"><span>Only load URLs you trust.</span><span id="current-url" class="current-url">No URL loaded</span></div>
+      </section>
+    </section>
+    <footer class="page-footer">External pages are served by their original host. This viewer does not upload or store ISO files.</footer>
+  </main>
+</body>
+</html>

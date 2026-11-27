@@ -1,0 +1,11 @@
+/* Reusable responsive grid utilities for the viewer. */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-gap-sm { gap: 8px; }
+.grid-gap-md { gap: 16px; }
+.grid-gap-lg { gap: 24px; }
+.grid-span-full { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+}

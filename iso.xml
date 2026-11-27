@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<isoViewer version="1.0">
+  <title>ISO File URL Viewer</title>
+  <description>Open an ISO file URL or web-based emulator URL in an iframe.</description>
+  <history storage="localStorage" key="iso-file-url-viewer.recent.v1" limit="5" />
+  <allowedProtocols>
+    <protocol>https:</protocol>
+    <protocol>http:</protocol>
+  </allowedProtocols>
+  <privacy>Recent URLs are stored locally in the current browser and are never uploaded by this application.</privacy>
+</isoViewer>

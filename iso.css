@@ -1,0 +1,9 @@
+/* ISO viewer-specific layout and state styles. */
+.viewer-panel { min-width: 0; }
+.frame-wrap { isolation: isolate; }
+#iso-frame { position: relative; z-index: 1; }
+#iso-frame:not([hidden]) + .viewer-placeholder { display: none; }
+.viewer-panel.is-loading .status-dot { background: #f0bd68; box-shadow: 0 0 9px rgba(240,189,104,.45); }
+.viewer-panel.is-loading .viewer-status { color: #e8c27d; }
+.viewer-panel.is-loaded .viewer-status { color: #8eddb4; }
+.viewer-panel.is-error .status-dot { background: #ff8799; }

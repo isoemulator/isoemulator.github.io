@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlViewer version="1.0">
+  <acceptedUrl>
+    <scheme>https</scheme>
+    <scheme>http</scheme>
+    <example>https://example.com/emulator</example>
+  </acceptedUrl>
+  <recentUrls limit="5" newestFirst="true" />
+  <validation>Only complete HTTP and HTTPS URLs are accepted. Embedded websites may refuse iframe display.</validation>
+</urlViewer>
